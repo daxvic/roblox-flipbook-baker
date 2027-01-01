@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The page bake_flipbook.py opens to render a Three.js scene. Served from http://flipbook.local/ (this folder);
+     the scene module under /scene/ (its own folder). Nothing else is reachable: the baker blocks every other URL. -->
+<script type="importmap">{"imports": {"three": "/node_modules/three/build/three.module.js"}}</script>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from "three";
+
+window.runThree = async (sceneFile, width, height, times, duration, palette, defines) => {
+  try {
+    const { default: makeScene } = await import(`/scene/${sceneFile}`);
+    const canvas = document.getElementById("c");
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, premultipliedAlpha: true,
+                                               preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height, false);
+    renderer.setClearColor(0x000000, 0);
+    const colors = Object.fromEntries(Object.entries(palette).map(([name, hex]) => [name, new THREE.Color(hex)]));
+    const effect = makeScene({ THREE, colors, defines, duration, aspect: width / height });
+    // Two passes a frame: layer 0 (outlined pieces) and layer 1 (bare light: sparks, flashes; mesh.layers.set(1)).
+    const frames = [], bare = [];
+    for (const t of times) {
+      effect.update(t);
+      for (const [layer, out] of [[0, frames], [1, bare]]) {
+        effect.camera.layers.set(layer);
+        renderer.render(effect.scene, effect.camera);
+        out.push(canvas.toDataURL("image/png"));
+      }
+    }
+    return { frames, bare };
+  } catch (e) {
+    return { error: String(e && e.stack || e) };
+  }
+};
+</script>

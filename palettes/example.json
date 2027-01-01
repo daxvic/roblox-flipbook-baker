@@ -1,0 +1,19 @@
+{
+  "pop_lime": {
+    "RAY_HOT": "#FDFFD6", "RAY_MAIN": "#C6F03C", "RAY_EDGE": "#5DBB2F",
+    "RING": "#FFFFFF", "RIM": "#35C9A5", "FLASH": "#FFFFFF"
+  },
+  "coin_gold": {
+    "GLINT_HOT": "#FFFBE0", "GLINT_MAIN": "#FFD84A", "GLINT_EDGE": "#F09A1A", "PUFF": "#FFEFA8"
+  },
+  "sparkle_sky": {
+    "TWINKLE_HOT": "#FFFFFF", "TWINKLE_MAIN": "#8FE3FF", "TWINKLE_EDGE": "#3A9BF0"
+  },
+  "hit_orange": {
+    "STAR_HOT": "#FFFFFF", "STAR_MAIN": "#FFD23F", "STAR_EDGE": "#F2542D", "SHOCK": "#FFFFFF"
+  },
+  "gem_violet": {
+    "INK": "#2A1745", "LIGHT": "#F3D9FF", "MAIN": "#B565F2", "SHADE": "#6A35C9",
+    "RING": "#5CE1E6", "SPARK": "#FFF3B0"
+  }
+}
