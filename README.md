@@ -84,6 +84,9 @@ the core. Roblox smooths particle textures, so use `--upscale` to keep the pixel
 and `aspect`. Use `MeshBasicMaterial`. In pixel-art mode, put sparks and flashes on layer 1 (`mesh.layers.set(1)`) so they
 are drawn without an outline. Start from `gem_burst.js`.
 
+**With Claude Code:** open this folder in it and describe the effect you want. [CLAUDE.md](CLAUDE.md) tells it how the
+tool works.
+
 **Palette:** a JSON file of named sets, each mapping the effect's colour names to `#RRGGBB`.
 
 ## Limits
